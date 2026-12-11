@@ -1,198 +1,590 @@
-import founder from "../assets/images/Lavish_photo.jpeg";
-import member1 from "../assets/images/rishi_photo.jpeg";
-import member2 from "../assets/images/Dugesh_Photo.jpeg";
-import member3 from "../assets/images/Disha_soni.jpeg";
-import member4 from "../assets/images/Manya_photo.jpg";
-import member5 from "../assets/images/Lokesh_photo.jpeg";
-import member6 from "../assets/images/Shruti_photo.jpg";
-import member7 from "../assets/images/jatin_photo.jpeg";
-import member8 from "../assets/images/Bhavya_photo.jpg";
-import member9 from "../assets/images/Aditya_photo.jpg";
-//
-//
-//
-const TeamInfo = () => {
-  return (
-    <section className="bg-white py-16 px-6 animate-fadeIn bg-linear-to-br from-green-100 via-teal-100 to-green-100">
-      <div className="max-w-6xl mx-auto text-center">
 
-        {/* Page Heading */}
-        <h1 className="text-4xl font-bold text-[#008BD1] mb-4">
-          Our Leadership & Core Team
-        </h1>
-        <p className="text-gray-600 max-w-3xl mx-auto">
-          M9Vends is driven by innovation, automation engineering excellence, and
-          a strong leadership structure designed to scale intelligent vending solutions globally.
+import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
+
+import founder from "../assets/images/Lavish_photo.jpeg";
+import durgeshPhoto from "../assets/images/durgeshnew.jpeg";
+import rishiPhoto from "../assets/images/rishi_photo.jpeg";
+import sonaliPhoto from "../assets/images/sonali.jpg";
+import snehaPhoto from "../assets/images/sneha.png";
+import soumyadiptPhoto from "../assets/images/Soumyadipt.png";
+import shreyanshuPhoto from "../assets/images/Shreyanshu.png";
+
+import SceneStack from "../components/common/SceneStack";
+
+const leadership = [
+  {
+    name: "Lavish Goyal",
+    role: "Founder",
+    group: "Leadership",
+    department: "Management · Founder & CEO",
+    description:
+      "Focused on taking automated concepts from the drawing board to commercial reality, Lavish works at the intersection of systems architecture, lean operations, and cross-functional execution. His work involves designing end-to-end workflows, coordinating supply chains, and driving the hands-on execution required to build a viable business.",
+    focus: [
+      "Systems architecture",
+      "Lean operations",
+      "Supply chain coordination",
+      "Cross-functional execution",
+      "Business development",
+    ],
+    image: founder,
+  },
+  {
+    name: "Durgesh Varule",
+    role: "Director",
+    group: "Leadership",
+    department: "Design & Development · Mechanical Team",
+    description:
+      "Durgesh Varule is the Design & Development Lead at M9Vends. He works at the intersection of mechanical design, product engineering, and technology integration, helping transform concepts into functional products. His work includes product design, mechanical systems, prototyping, and coordinating cross-functional development activities.",
+    focus: [
+      "Mechanical design",
+      "Product engineering",
+      "Prototyping",
+      "Technology integration",
+      "Smart vending solutions",
+    ],
+    image: durgeshPhoto,
+  },
+  {
+    name: "Rishi Mishra",
+    role: "Director",
+    group: "Leadership",
+    department: "Operations & Software Team",
+    description:
+      "Works across operational planning and software development, helping connect the company's technical work with its wider objectives.",
+    focus: [
+      "Operational planning",
+      "Software development",
+      "Cross-team coordination",
+    ],
+    image: rishiPhoto,
+  },
+];
+
+const teamMembers = [
+  {
+    name: "Aanchal Naiwatia",
+    role: "HR & Management",
+    group: "Team",
+    department: "HR and Management",
+    description:
+      "Supports people coordination, management activities, and the collaborative work that keeps the team moving forward.",
+    focus: [
+      "People coordination",
+      "Management activities",
+      "Team collaboration",
+    ],
+  },
+  {
+    name: "Sonali Kumari",
+    role: "Software Team Intern",
+    group: "Team",
+    department: "Software",
+    description:
+      "A Computer Science and Engineering graduate, Sonali brings experience from her previous Software Engineer Internship at Aspen Enggicon Pvt. Ltd. Her work and interests span web development, machine learning, and practical application development. She has contributed to website pages, feature enhancements, performance, SEO, and user experience across web and Android projects. She values thoughtful problem-solving, teamwork, and reliable execution.",
+    focus: [
+      "Web development",
+      "Machine learning",
+      "Feature development",
+      "Performance and user experience",
+      "Technical SEO",
+    ],
+    image: sonaliPhoto,
+    skills: [
+      "Python",
+      "SQL",
+      "C",
+      "HTML5",
+      "CSS3",
+      "JavaScript",
+      "jQuery",
+      "React",
+      "MongoDB",
+      "SQLite",
+      "REST APIs",
+      "Google APIs",
+      "Git",
+      "VS Code",
+      "Technical SEO",
+    ],
+  },
+  {
+    name: "Sneha Singh",
+    role: "Software Team Intern",
+    group: "Team",
+    department: "Software",
+    description:
+      "Sneha Singh is a postgraduate Computer Science student at SCSIT, Devi Ahilya Vishwavidyalaya, Indore. At M9Vends, she contributes to the website redesign through frontend development, collaboration with the backend developer, and frontend-backend integration. She enjoys full-stack development, adapting to new technologies, and solving problems creatively while keeping the user experience in mind.",
+    focus: [
+      "Frontend development",
+      "Frontend-backend integration",
+      "Full-stack development",
+      "User experience",
+      "Collaborative problem-solving",
+    ],
+    image: snehaPhoto,
+    skills: [
+      "React",
+      "JavaScript",
+      "HTML",
+      "CSS",
+      "Tailwind CSS",
+      "Node.js",
+      "Express.js",
+      "MySQL",
+      "Python",
+      "Git",
+      "GitHub",
+    ],
+  },
+  {
+    name: "Soumyadipt Sharma",
+    role: "R&D Intern",
+    group: "Team",
+    department: "Research & Development",
+    description:
+      "Soumyadipt Sharma is a first-year Mechanical Engineering student at SGSITS, Indore, with a strong interest in aerospace and unmanned aerial systems. As an R&D Intern, he is learning how ideas move from concept to prototype. He enjoys breaking down technical problems, testing practical solutions, and taking a curious, hands-on approach to research and development.",
+    focus: [
+      "Research & development",
+      "Aerospace",
+      "Unmanned aerial systems",
+      "Concept-to-prototype development",
+      "Practical problem-solving",
+    ],
+    image: soumyadiptPhoto,
+  },
+  {
+    name: "Shreyanshu Sahu",
+    role: "Design & Mechanics Team Intern",
+    group: "Team",
+    department: "Design & Mechanics",
+    description:
+      "Shreyanshu Sahu is a first-year Civil Engineering student at SGSITS, Indore. As part of the Design & Mechanics team at M9Vends, he contributes to the design and mechanical aspects of the vending machine project. His work involves exploring design concepts, understanding mechanical arrangements, and developing practical design solutions.",
+    focus: [
+      "Design concepts",
+      "Mechanical arrangements",
+      "Vending machine design",
+      "Practical design solutions",
+    ],
+    image: shreyanshuPhoto,
+  },
+];
+
+const initials = (name) =>
+  name
+    .split(" ")
+    .map((part) => part[0])
+    .slice(0, 2)
+    .join("")
+    .toUpperCase();
+
+const CONTAINER = "mx-auto w-full max-w-[1240px] px-4 sm:px-8 lg:px-10";
+
+function SectionHeading({ eyebrow, title, description, light = false }) {
+  return (
+    <div className="mb-6 max-w-2xl sm:mb-10">
+      <p
+        className={`mb-2 text-xs font-bold uppercase tracking-[0.22em] sm:mb-3 ${
+          light ? "text-[#A2EE29]" : "text-[#64816B]"
+        }`}
+      >
+        {eyebrow}
+      </p>
+
+      <h2
+        className={`text-2xl font-semibold tracking-tight sm:text-4xl ${
+          light ? "text-[#F8F5E9]" : "text-[#063D2B]"
+        }`}
+      >
+        {title}
+      </h2>
+
+      {description && (
+        <p
+          className={`mt-3 text-sm leading-6 sm:mt-4 sm:text-base sm:leading-7 ${
+            light ? "text-[#D8DDCE]" : "text-[#647568]"
+          }`}
+        >
+          {description}
+        </p>
+      )}
+    </div>
+  );
+}
+
+/* Card: photo, name and role. Remaining information appears in the modal. */
+function MemberCard({ member, dark = false, onSelect }) {
+  return (
+    <article
+      className={`rounded-2xl border p-3 transition duration-300 hover:-translate-y-1 sm:p-4 ${
+        dark
+          ? "border-white/10 bg-white/[0.06] hover:bg-white/[0.09]"
+          : "border-[#063D2B]/10 bg-white hover:border-[#64816B]/40"
+      }`}
+    >
+      <button
+        type="button"
+        onClick={() => onSelect(member)}
+        aria-label={`View ${member.name}`}
+        className="mb-4 flex h-48 w-full cursor-zoom-in items-center justify-center overflow-hidden rounded-xl bg-[#E9EBDD] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#64816B] sm:h-52"
+      >
+        {member.image ? (
+          <img
+            src={member.image}
+            alt={member.name}
+            className="h-full w-full object-contain object-center"
+            loading="lazy"
+          />
+        ) : (
+          <span className="text-3xl font-semibold tracking-wide text-[#64816B]">
+            {initials(member.name)}
+          </span>
+        )}
+      </button>
+
+      <div className="space-y-1">
+        <h3
+          className={`text-lg font-semibold ${
+            dark ? "text-[#F8F5E9]" : "text-[#063D2B]"
+          }`}
+        >
+          {member.name}
+        </h3>
+
+        <p className="text-sm font-semibold text-[#64816B]">
+          {member.role}
         </p>
 
-        {/* ================= Founder Level ================= */}
-        <div className="mt-16 flex flex-col items-center">
-          <img
-            src={founder}
-            alt="Founder"
-            className="w-50 h-50 rounded-full border-4 object-cover shadow-lg  "/>
-            <h2 className="text-3xl font-bold text-[#028bcf] mb-2 mt-4">
-            Lavish Goyal
-          </h2>
-          <h2 className="text-2xl font-bold mt-4 text-[#008BD1]">
-           Founder of M9vends and strategist officer   </h2>
-
-          <p className="text-gray-700 max-w-3xl mt-3">
-            Our mission is to revolutionize the Indian street food landscape by engineering a smart, automated, and hygienic ecosystem driven by IoT-enabled and AI-powered vending systems. By merging electronics core architecture with data-driven operations, we aim to standardize local flavors and build a scalable franchise platform capable of global expansion. Through dedicated product innovation, business model structuring, and strategic leadership, we are transforming traditional vending into a high-tech, structured industry ready for international growth.
-          </p>
-        </div>
-
-        {/* Connector Line */}
-        <div className="w-px bg-gray-300 h-12 mx-auto mt-6"></div>
-
-        {/* ================= Core Team Level ================= */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-15 mt-10">
-
-          {/* Member 1 */}
-          <div className="flex flex-col items-center bg-gray-50 p-6 rounded-xl shadow-md m9-card">
-            <img
-              src={member1}
-              alt="Core Member"
-              className="w-35 h-35 rounded-full border-3 border-[#008BD1] object-cover"
-            />
-            <h3 className="font-bold text-lg mt-3">
-                Rishi Mishra
-            </h3>
-            <h3 className="font-bold text-lg mt-3">Head of Engineering</h3>
-            <p className="text-sm text-gray-600 mt-2 text-center">
-             Our goal is to build a technologically advanced, scalable vending ecosystem by integrating IoT, automation, and smart control systems into our products. We are committed to setting high standards for hygiene and operational reliability while aligning our technical innovations with evolving market demands to drive long-term brand growth. To achieve this, we lead product development and system integration, bridging engineering solutions with strategic marketing to position ourselves as an innovation-driven industry leader. By fostering digital partnerships and data-driven decision-making, we ensure effective communication with our stakeholders and investors.
-            </p>
-          </div>
-
-          {/* Member 2 */}
-          <div className="flex flex-col items-center bg-gray-50 p-6 rounded-xl shadow-md m9-card">
-            <img
-              src={member2}
-              alt="Core Member"
-              className="w-35 h-35 rounded-full border-3 border-[#008BD1] object-cover"
-            />
-            <h3 className="font-bold text-lg mt-3">
-                Durgesh Varule
-            </h3>
-            {/* <h3 className="font-bold text-lg mt-3">AI & Software Lead</h3> */}
-            <p className="text-sm text-gray-600 mt-2 text-center">
-              I am architecting a centralized IoT ecosystem that bridges the gap between physical hardware and cloud intelligence. By designing a modular, secure hybrid architecture, I enable real-time device monitoring, remote OTA updates, and a structured data framework optimized for AI integration. My work focuses on building a scalable "Smart Food Network" that leverages edge computing and centralized dashboards to ensure a reliable, data-driven solution for the business
-            </p>
-          </div>
-
-          {/* Member 4 */}
-          <div className="flex flex-col items-center bg-gray-50 p-6 rounded-xl shadow-md m9-card">
-            <img
-              src={member3}
-              alt="Core Member"
-              className="w-35 h-35 rounded-full border-3 border-[#008BD1] object-cover"
-            />
-            <h3 className="font-bold text-lg mt-3">HR intern & Head - Software Team </h3>
-            <p className="text-sm text-gray-600 mt-2 text-center">
-              As the HR Intern & Head of the Software Team, I bridge the gap between people operations and technical execution to build a high-performing, accountable culture. I streamline workflows and track progress to ensure the existing team consistently delivers quality outcomes aligned with our startup’s long-term vision. By championing continuous learning and proactive problem-solving, I foster a growth-oriented environment where collaboration and individual ownership drive our collective success.
-            </p>
-          </div>
-            
-            {/* Member 4 */}
-             <div className="flex flex-col items-center bg-gray-50 p-6 rounded-xl shadow-md m9-card">
-            <img
-              src={member4}
-              alt="Core Member"
-              className="w-35 h-35 rounded-full border-3 border-[#008BD1] object-cover"
-            />
-            <h3 className="font-bold text-lg mt-3">Manya Shrivastava </h3>
-            <p className="text-sm text-gray-600 mt-2 text-center">
-              At MadhaVend, I am transforming traditional vending into an intelligent, interactive experience by integrating Edge AI and IoT. Working within the AI-ML team, I leverage embedded systems like the UNIHIKER K10 to develop face-based interactions, voice commands, and sensor-driven logic. My contribution focuses on building a seamless, "future-ready" system that combines offline AI capabilities with real-time fault detection to ensure the machines are as reliable as they are smart.
-            </p>
-          </div>
-
-            {/* Member 5 */}
-           <div className="flex flex-col items-center bg-gray-50 p-6 rounded-xl shadow-md m9-card">
-            <img
-              src={member5}
-              alt="Core Member"
-              className="w-35 h-35 rounded-full border-3 border-[#008BD1] object-cover"
-            />
-            <h3 className="font-bold text-lg mt-3">Lokesh Bodhke</h3>
-            <p className="text-sm text-gray-600 mt-2 text-center">
-              I am dedicated to fortifying our technology through AI-driven security, specifically by developing machine learning models for real-time threat and anomaly detection. By optimizing these models for Edge AI hardware like the UNIHIKER board, I ensure our systems are both intelligent and highly responsive. Beyond AI development, I actively contribute to our startup’s digital presence through web development, combining technical security expertise with cross-functional collaboration to build a safe, high-performance ecosystem
-            </p>
-          </div>
-
-            {/* Member 6 */}
-           <div className="flex flex-col items-center bg-gray-50 p-6 rounded-xl shadow-md m9-card">
-            <img
-              src={member6}
-              alt="Core Member"
-              className="w-35 h-35 rounded-full border-3 border-[#008BD1] object-cover"
-            />
-            <h3 className="font-bold text-lg mt-3">Shruti Mahale</h3>
-            <p className="text-sm text-gray-600 mt-2 text-center">
-              I am focused on elevating our startup’s digital identity by driving brand awareness and high-impact audience engagement. Through strategic content planning and trend-based execution, I manage social media operations and create compelling posts that resonate with our community. My role ensures a consistent, professional, and creative online presence, bridging the gap between brand values and audience connection to accelerate our digital growth.
-            </p>
-          </div>
-
-            {/* Member 7 */}
-             <div className="flex flex-col items-center bg-gray-50 p-6 rounded-xl shadow-md m9-card">
-            <img
-              src={member7}
-              alt="Core Member"
-              className="w-35 h-35 rounded-full border-3 border-[#008BD1] object-cover"
-            />
-            <h3 className="font-bold text-lg mt-3">Jatin</h3>
-            <h3 className="font-bold text-lg mt-3">Administrative Officer</h3>
-            <p className="text-sm text-gray-600 mt-2 text-center">
-              As the Administrative Officer at M9VENDS, my primary focus is on scaling the venture into a sustainable and market-leading business. I drive long-term value by supporting innovation and ensuring the organization remains adaptable for future expansion. By taking full ownership of cross-functional responsibilities and aligning my efforts with team objectives, I am dedicated to continuous improvement and operational excellence to fuel the startup's growth
-            </p>
-          </div>  
-
-            {/* Member 8 */}
-             <div className="flex flex-col items-center bg-gray-50 p-6 rounded-xl shadow-md m9-card">
-            <img
-              src={member8}
-              alt="Core Member"
-              className="w-35 h-35 rounded-full border-3 border-[#008BD1] object-cover"
-            />
-            <h3 className="font-bold text-lg mt-3">Bhavya Motwani</h3>
-            <p className="text-sm text-gray-600 mt-2 text-center">
-              As a Web Developer, I focus on building scalable, efficient, and user-centric solutions designed to accelerate the startup’s growth. I have actively contributed to developing and refining the company’s web infrastructure, ensuring a seamless digital experience that enhances our online presence and supports evolving business needs.
-            </p>
-          </div>
-
-          <div className="flex flex-col items-center bg-gray-50 p-6 rounded-xl shadow-md m9-card">
-            <img
-              src={member9}
-              alt="Core Member"
-              className="w-35 h-35 rounded-full border-3 border-[#008BD1] object-cover"
-            />
-            <h3 className="font-bold text-lg mt-3">Aditya</h3>
-            <p className="text-sm text-gray-600 mt-2 text-center">
-              I lead the material research and selection for our prototype, focusing on the intersection of structural efficiency and economic viability. By bridging sustainable theory with physical fabrication, I have identified low-cost, carbon-negative alternatives that ensure our construction is both scalable and environmentally regenerative. Through meticulous data management and innovative waste-reduction methods, I coordinate closely with mentors and the team to deliver a cost-effective machine that prioritizes environmental stewardship without compromising technical performance.
-            </p>
-          </div>
-          
-
-
-
-        </div>
-
-        {/* ================= Extended Team Section ================= */}
-        <div className="mt-20">
-        
-          <h2 className="text-3xl font-bold text-[#028bcf] mb-6">
-            Extended Technical & Operations Team
-          </h2>
-
-          <p className="text-gray-600 max-w-4xl mx-auto">
-            M9Vends also collaborates with multidisciplinary engineers, designers, 
-            data scientists, and operations professionals to ensure scalable, 
-            secure, and high-performance vending automation systems.
-          </p>
-        </div>
-
+        <button
+          type="button"
+          onClick={() => onSelect(member)}
+          className="pt-2 text-xs font-semibold uppercase tracking-wider text-[#063D2B] transition hover:text-[#64816B]"
+        >
+          View profile →
+        </button>
       </div>
-    </section>
+    </article>
   );
-};
+}
 
-export default TeamInfo;
+/* Modal rendered through a portal outside SceneStack. */
+function MemberModal({ member, onClose }) {
+  const [show, setShow] = useState(false);
+
+  useEffect(() => {
+    const id = requestAnimationFrame(() => setShow(true));
+    return () => cancelAnimationFrame(id);
+  }, []);
+
+  const handleClose = () => {
+    setShow(false);
+    setTimeout(onClose, 250);
+  };
+
+  useEffect(() => {
+    const onKey = (e) => {
+      if (e.key === "Escape") handleClose();
+    };
+
+    window.addEventListener("keydown", onKey);
+
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.body.style.overflow = prevOverflow;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const anim = (delay, extra = "") => ({
+    className: `transition-all duration-500 ease-out ${extra} ${
+      show ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"
+    }`,
+    style: { transitionDelay: show ? `${delay}ms` : "0ms" },
+  });
+
+  return createPortal(
+    <div
+      className={`fixed inset-0 z-[200] flex items-center justify-center bg-black/70 p-2 backdrop-blur-sm transition-opacity duration-300 sm:p-4 lg:p-8 ${
+        show ? "opacity-100" : "opacity-0"
+      }`}
+      onClick={handleClose}
+      role="dialog"
+      aria-modal="true"
+      aria-label={member.name}
+    >
+      <div
+        className={`relative flex max-h-[94svh] w-full max-w-6xl flex-col overflow-y-auto rounded-2xl bg-[#F8F5E9] shadow-2xl transition-all duration-300 ease-out md:h-[80svh] md:max-h-[820px] md:flex-row md:overflow-hidden ${
+          show
+            ? "translate-y-0 scale-100 opacity-100"
+            : "translate-y-6 scale-95 opacity-0"
+        }`}
+        onClick={(e) => e.stopPropagation()}
+      >
+        <button
+          type="button"
+          onClick={handleClose}
+          aria-label="Close"
+          className="absolute right-3 top-3 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-[#063D2B] text-xl leading-none text-[#F8F5E9] shadow-md transition hover:bg-[#0A5A40]"
+        >
+          ×
+        </button>
+
+        {/* Profile image */}
+        <div
+          className={`flex h-[42svh] max-h-[380px] min-h-[220px] shrink-0 items-center justify-center overflow-hidden bg-[#E9EBDD] transition-all duration-700 ease-out md:h-full md:max-h-none md:w-[48%] ${
+            show ? "scale-100 opacity-100" : "scale-105 opacity-0"
+          }`}
+        >
+          {member.image ? (
+            <img
+              src={member.image}
+              alt={member.name}
+              className="h-full w-full object-contain object-center"
+            />
+          ) : (
+            <span className="text-7xl font-semibold tracking-wide text-[#64816B] sm:text-8xl">
+              {initials(member.name)}
+            </span>
+          )}
+        </div>
+
+        {/* Profile information */}
+        <div className="flex flex-col justify-center p-5 sm:p-8 md:w-[52%] md:overflow-y-auto md:p-10 lg:p-14">
+          <p
+            {...anim(
+              120,
+              "mb-3 text-xs font-bold uppercase tracking-[0.22em] text-[#64816B]"
+            )}
+          >
+            {member.group} · {member.role}
+          </p>
+
+          <h3
+            {...anim(
+              200,
+              "text-2xl font-semibold tracking-tight text-[#063D2B] sm:text-3xl lg:text-4xl"
+            )}
+          >
+            {member.name}
+          </h3>
+
+          {member.department && (
+            <p
+              {...anim(
+                280,
+                "mt-3 text-xs font-medium uppercase tracking-wider text-[#849486]"
+              )}
+            >
+              {member.department}
+            </p>
+          )}
+
+          <div {...anim(360, "my-5 h-px w-12 bg-[#64816B]/40")} />
+
+          <p
+            {...anim(
+              440,
+              "text-sm leading-7 text-[#647568] sm:text-base lg:text-lg lg:leading-8"
+            )}
+          >
+            {member.description}
+          </p>
+
+          {member.focus?.length > 0 && (
+            <div {...anim(520, "mt-6")}>
+              <p className="mb-3 text-xs font-bold uppercase tracking-[0.22em] text-[#063D2B]">
+                Focus Areas
+              </p>
+
+              <div className="flex flex-wrap gap-2">
+                {member.focus.map((f) => (
+                  <span
+                    key={f}
+                    className="rounded-full border border-[#063D2B]/15 bg-white px-3 py-1 text-xs font-medium text-[#063D2B] sm:text-sm"
+                  >
+                    {f}
+                  </span>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {member.skills?.length > 0 && (
+            <div {...anim(560, "mt-6")}>
+              <p className="mb-3 text-xs font-bold uppercase tracking-[0.22em] text-[#063D2B]">
+                Technical Skills
+              </p>
+
+              <div className="flex flex-wrap gap-2">
+                {member.skills.map((s) => (
+                  <span
+                    key={s}
+                    className="rounded-full border border-[#64816B]/30 bg-[#E9EBDD] px-3 py-1 text-xs font-medium text-[#063D2B] sm:text-sm"
+                  >
+                    {s}
+                  </span>
+                ))}
+              </div>
+            </div>
+          )}
+
+          <div
+            {...anim(
+              600,
+              "mt-6 border-t border-[#063D2B]/10 pt-4 text-xs text-[#849486]"
+            )}
+          >
+            Part of the M9VENDS {member.group.toLowerCase()}
+            {member.department ? ` · ${member.department}` : ""}
+          </div>
+        </div>
+      </div>
+    </div>,
+    document.body
+  );
+}
+
+export default function TeamInfo() {
+  const [selected, setSelected] = useState(null);
+  const closeModal = () => setSelected(null);
+
+  return (
+    <>
+      <SceneStack>
+        {/* Page Introduction */}
+        <section className="relative flex flex-1 flex-col justify-center overflow-hidden bg-[#063D2B] pb-12 pt-10 sm:pb-24 sm:pt-28">
+          <div className={CONTAINER}>
+            <p className="mb-3 text-xs font-bold uppercase tracking-[0.25em] text-[#A2EE29] sm:mb-4">
+              The People Behind M9VENDS
+            </p>
+
+            <h1 className="max-w-3xl text-3xl font-semibold leading-tight tracking-tight text-[#F8F5E9] sm:text-5xl lg:text-6xl">
+              Different minds.
+              <span className="block text-[#A8C9A9]">
+                One shared direction.
+              </span>
+            </h1>
+
+            <p className="mt-4 max-w-2xl text-base leading-7 text-[#D8DDCE] sm:mt-6 sm:text-lg sm:leading-8">
+              Meet the people bringing together ideas, engineering, design, and
+              technology to shape the future of smart vending and automation.
+            </p>
+          </div>
+
+          <div className="pointer-events-none absolute -bottom-20 -right-16 h-64 w-64 rounded-full border border-white/10 sm:h-80 sm:w-80" />
+          <div className="pointer-events-none absolute -bottom-12 -right-8 h-48 w-48 rounded-full border border-white/10 sm:h-64 sm:w-64" />
+        </section>
+
+        {/* Leadership */}
+        <section className="flex flex-1 flex-col justify-center py-10 sm:py-24">
+          <div className={CONTAINER}>
+            <SectionHeading
+              eyebrow="Leadership"
+              title="Guiding the vision"
+              description="The leadership team brings together the direction, experience, and coordination behind M9VENDS."
+            />
+
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
+              {leadership.map((member) => (
+                <MemberCard
+                  key={member.name}
+                  member={member}
+                  onSelect={setSelected}
+                />
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Our Team */}
+        <section className="flex flex-1 flex-col justify-center bg-[#E9EBDD] py-10 sm:py-24">
+          <div className={CONTAINER}>
+            <SectionHeading
+              eyebrow="Our Team"
+              title="People who make it happen"
+              description="A collaborative team working across software, management, research, design, and mechanics."
+            />
+
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
+              {teamMembers.map((member) => (
+                <MemberCard
+                  key={member.name}
+                  member={member}
+                  onSelect={setSelected}
+                />
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Mentors */}
+        <section className="flex flex-1 flex-col justify-center bg-[#063D2B] py-10 sm:py-24">
+          <div className={CONTAINER}>
+            <SectionHeading
+              eyebrow="Mentorship"
+              title="Learning through guidance"
+              description="We value the guidance, knowledge, and perspectives that help us approach challenges with clarity and keep improving our work."
+              light
+            />
+
+            <div className="max-w-3xl rounded-2xl border border-white/10 bg-white/[0.06] p-5 sm:p-9">
+              <p className="text-sm leading-7 text-[#D8DDCE] sm:text-base sm:leading-8">
+                Mentorship is an important part of our development journey.
+                Through guidance and shared learning, we continue to strengthen
+                our ideas, technical understanding, and approach to building
+                practical solutions.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* Collaborators & Partners */}
+        <section className="flex flex-1 flex-col justify-center py-10 sm:py-24">
+          <div className={CONTAINER}>
+            <SectionHeading
+              eyebrow="Working Together"
+              title="Collaborators & Partners"
+              description="Building meaningful connections with people and organisations who share an interest in innovation, engineering, and practical technology."
+            />
+
+            <div className="rounded-2xl border border-[#063D2B]/10 bg-white p-5 sm:p-10">
+              <p className="max-w-3xl text-sm leading-7 text-[#647568] sm:text-base">
+                Collaboration helps bring different perspectives and expertise
+                together. We believe that strong partnerships and open exchange
+                of ideas play an important role in developing thoughtful,
+                scalable automation solutions.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* Closing */}
+        <section className="flex flex-1 flex-col justify-center pb-10 sm:pb-24">
+          <div className={CONTAINER}>
+            <div className="overflow-hidden rounded-2xl bg-[#E9EBDD] px-5 py-10 text-center sm:px-12 sm:py-16">
+              <p className="mb-3 text-xs font-bold uppercase tracking-[0.22em] text-[#64816B]">
+                One Team · Shared Purpose
+              </p>
+
+              <h2 className="mx-auto max-w-2xl text-2xl font-semibold tracking-tight text-[#063D2B] sm:text-4xl">
+                Building better possibilities, together.
+              </h2>
+
+              <p className="mx-auto mt-4 max-w-xl text-sm leading-7 text-[#647568] sm:mt-5 sm:text-base">
+                Every idea, contribution, and perspective helps shape what we
+                create next.
+              </p>
+            </div>
+          </div>
+        </section>
+      </SceneStack>
+
+      {selected && (
+        <MemberModal member={selected} onClose={closeModal} />
+      )}
+    </>
+  );
+}
